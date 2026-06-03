@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel - SecureShop</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
+        nav { background-color: #333; padding: 10px 20px; overflow: hidden; }
+        nav a { color: white; text-decoration: none; margin-right: 15px; font-size: 14px; }
+        nav .logo { color: white; font-weight: bold; font-size: 16px; float: left; margin-right: 30px; }
+        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        h1 { font-size: 24px; color: #333; margin-bottom: 5px; }
+        p { font-size: 14px; color: #555; margin-bottom: 20px; }
+        .attack-info { background-color: #fdd; border: 1px solid #c00; padding: 12px; margin-bottom: 20px; font-size: 13px; color: #c00; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th { background-color: #333; color: white; padding: 8px 12px; text-align: left; font-size: 13px; }
+        td { padding: 8px 12px; border-bottom: 1px solid #eee; font-size: 13px; color: #333; }
+        tr:last-child td { border-bottom: none; }
+        code { background: #eee; padding: 2px 5px; font-size: 12px; }
+    </style>
+</head>
+<body>
+<nav>
+    <span class="logo">SecureShop</span>
+    <a href="/">Pocetna</a>
+</nav>
+<div class="container">
+    <h1>Admin Panel</h1>
+    <p>Host header iz zahteva: <code th:text="${hostHeader}">admin.internal.com</code></p>
+
+    <div class="attack-info">
+        NAPAD USPESNO IZVEDEN - Pristup odobren na osnovu Host headera koji je napadac falsifikovao.
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Korisnicko ime</th>
+                <th>Email</th>
+                <th>Lozinka</th>
+                <th>Rola</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.id}">1</td>
+                <td th:text="${u.username}">alice</td>
+                <td th:text="${u.email}">alice@example.com</td>
+                <td th:text="${u.password}">password123</td>
+                <td th:text="${u.role}">USER</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - SecureShop</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
+        nav { background-color: #333; padding: 10px 20px; overflow: hidden; }
+        nav a { color: white; text-decoration: none; margin-right: 15px; font-size: 14px; }
+        nav .logo { color: white; font-weight: bold; font-size: 16px; float: left; margin-right: 30px; }
+        .container { max-width: 600px; margin: 40px auto; padding: 0 20px; }
+        h1 { font-size: 24px; color: #333; margin-bottom: 10px; }
+        p { font-size: 14px; color: #555; }
+        .info-box { background: white; border: 1px solid #ccc; padding: 20px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<nav>
+    <span class="logo">SecureShop</span>
+    <a href="/">Pocetna</a>
+    <a href="/logout">Odjava</a>
+</nav>
+<div class="container">
+    <h1>Dashboard</h1>
+    <div class="info-box">
+        <p>Korisnicko ime: <strong th:text="${user.username}">alice</strong></p>
+        <p>Email: <span th:text="${user.email}">alice@example.com</span></p>
+        <p>Rola: <span th:text="${user.role}">USER</span></p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Prijava - SecureShop</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
+        nav { background-color: #333; padding: 10px 20px; overflow: hidden; }
+        nav a { color: white; text-decoration: none; margin-right: 15px; font-size: 14px; }
+        nav .logo { color: white; font-weight: bold; font-size: 16px; float: left; margin-right: 30px; }
+        .container { max-width: 400px; margin: 60px auto; padding: 0 20px; }
+        h1 { font-size: 24px; color: #333; margin-bottom: 20px; }
+        label { display: block; font-size: 14px; color: #333; margin-bottom: 5px; }
+        input { width: 100%; padding: 8px; font-size: 14px; border: 1px solid #ccc; margin-bottom: 15px; box-sizing: border-box; }
+        button { padding: 8px 20px; background-color: #333; color: white; border: none; font-size: 14px; cursor: pointer; }
+        button:hover { background-color: #555; }
+        .error { background-color: #fdd; border: 1px solid #c00; padding: 8px; margin-bottom: 15px; font-size: 14px; color: #c00; }
+        .hint { background-color: #eee; border: 1px solid #ccc; padding: 8px; margin-bottom: 15px; font-size: 13px; color: #555; }
+        a { color: #333; font-size: 13px; }
+    </style>
+</head>
+<body>
+<nav>
+    <span class="logo">SecureShop</span>
+    <a href="/">Pocetna</a>
+</nav>
+<div class="container">
+    <h1>Prijava</h1>
+    <div class="hint">
+        Test korisnici:<br>
+        alice / password123<br>
+        bob / password456<br>
+        admin / admin123
+    </div>
+    <div class="error" th:if="${error}" th:text="${error}"></div>
+    <form th:action="@{/login}" method="post">
+        <label>Korisnicko ime</label>
+        <input type="text" name="username" required autofocus>
+        <label>Lozinka</label>
+        <input type="password" name="password" required>
+        <button type="submit">Prijavi se</button>
+    </form>
+    <br>
+    <a th:href="@{/forgot-password}">Zaboravili ste lozinku?</a>
+</div>
+</body>
+</html>

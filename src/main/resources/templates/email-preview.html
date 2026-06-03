@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Preview - SecureShop</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
+        nav { background-color: #333; padding: 10px 20px; overflow: hidden; }
+        nav a { color: white; text-decoration: none; margin-right: 15px; font-size: 14px; }
+        nav .logo { color: white; font-weight: bold; font-size: 16px; float: left; margin-right: 30px; }
+        .container { max-width: 650px; margin: 40px auto; padding: 0 20px; }
+        h1 { font-size: 24px; color: #333; margin-bottom: 5px; }
+        p { font-size: 14px; color: #555; }
+        .email-box { background: white; border: 1px solid #ccc; padding: 20px; margin: 20px 0; }
+        .email-header { border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px; font-size: 13px; color: #555; }
+        .email-header div { margin-bottom: 4px; }
+        .email-header span { color: #333; font-weight: bold; min-width: 60px; display: inline-block; }
+        .reset-link { background-color: #eee; border: 1px solid #ccc; padding: 8px; font-family: monospace; font-size: 13px; word-break: break-all; margin: 10px 0; }
+        .reset-link a { color: #333; }
+        .info-box { border: 1px solid #ccc; padding: 12px; margin-top: 20px; font-size: 13px; background: white; }
+        .info-box.attack { border-color: #c00; background-color: #fdd; }
+        .info-box.normal { border-color: #090; background-color: #dfd; }
+        .info-box h3 { margin: 0 0 8px 0; font-size: 14px; }
+        a { color: #333; font-size: 13px; }
+        code { background: #eee; padding: 2px 5px; font-size: 12px; }
+    </style>
+</head>
+<body>
+<nav>
+    <span class="logo">SecureShop</span>
+    <a href="/">Pocetna</a>
+</nav>
+<div class="container">
+    <h1>Pregled generisanog emaila</h1>
+    <p>Ovo simulira email koji bi bio poslat korisniku.</p>
+
+    <div class="email-box">
+        <div class="email-header">
+            <div><span>Od:</span> noreply@secureshop.com</div>
+            <div><span>Za:</span> <span th:text="${targetEmail}">alice@example.com</span></div>
+            <div><span>Predmet:</span> Reset lozinke - SecureShop</div>
+        </div>
+        <p>Postovani korisnice,</p>
+        <p>Primili smo zahtev za resetovanje lozinke. Kliknite na link ispod:</p>
+        <div class="reset-link">
+            <a th:href="${resetUrl}" th:text="${resetUrl}">http://localhost:8080/reset-password?token=...</a>
+        </div>
+        <p style="font-size: 12px; color: #888;">Link vazi 24 sata.</p>
+    </div>
+
+    <div class="info-box normal" th:if="${#strings.contains(resetUrl, 'localhost')}">
+        <h3>Normalan zahtev</h3>
+        <p>Host header: <code th:text="${hostHeader}">localhost:8080</code></p>
+        <p>Reset link vodi na nas sajt.</p>
+    </div>
+
+    <div class="info-box attack" th:if="${!#strings.contains(resetUrl, 'localhost')}">
+        <h3>NAPAD DETEKTOVAN - Password Reset Poisoning</h3>
+        <p>Host header je bio izmenjen na: <code th:text="${hostHeader}">attacker.com</code></p>
+        <p>Reset link u emailu vodi na <strong th:text="${hostHeader}">attacker.com</strong>. Kada Alice klikne na link, token odlazi napadacu.</p>
+    </div>
+</div>
+</body>
+</html>
